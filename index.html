@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIROL 2050 – Energieautonomie</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Browsergame-Prototyp</p>
+      <h1>TIROL 2050 – Der Weg zur Energieautonomie</h1>
+      <p class="lead">Baue erneuerbare Energie, Speicher, Netze und Effizienzmaßnahmen in den Tiroler Bezirken aus – und erreiche bis 2050 die Energieautonomie.</p>
+    </div>
+    <button id="resetBtn" class="secondary">Neues Spiel</button>
+  </header>
+
+  <main class="layout">
+    <section class="card dashboard">
+      <div class="stat">
+        <span>Jahr</span>
+        <strong id="year">2025</strong>
+      </div>
+      <div class="stat">
+        <span>Budget</span>
+        <strong><span id="budget">0</span> Mio. €</strong>
+      </div>
+      <div class="stat">
+        <span>Energieautonomie</span>
+        <strong><span id="autonomy">0</span>%</strong>
+      </div>
+      <div class="stat">
+        <span>Akzeptanz</span>
+        <strong><span id="acceptance">0</span>%</strong>
+      </div>
+      <div class="stat">
+        <span>Wirtschaft</span>
+        <strong><span id="economy">0</span>%</strong>
+      </div>
+      <div class="stat">
+        <span>Klimaschutz</span>
+        <strong><span id="climate">0</span>%</strong>
+      </div>
+    </section>
+
+    <section class="card progress-card">
+      <div class="progress-label">
+        <strong>Jahresbilanz erneuerbare Energie</strong>
+        <span><span id="production">0</span> / <span id="demand">0</span> GWh</span>
+      </div>
+      <div class="progress"><div id="progressBar" class="progress-bar"></div></div>
+      <p id="statusText" class="hint"></p>
+    </section>
+
+    <section class="card map-panel">
+      <div class="section-title">
+        <div>
+          <h2>Interaktive Tirol-Karte</h2>
+          <p>Klicke auf einen Bezirk und entscheide, welche Maßnahme dort umgesetzt wird.</p>
+        </div>
+        <div id="selectedBadge" class="badge">Kein Bezirk gewählt</div>
+      </div>
+
+      <div class="map-wrap">
+        <svg id="tirolMap" viewBox="0 0 980 430" role="img" aria-label="Stilisierte Karte der Tiroler Bezirke">
+          <g class="district-shape" data-district="Reutte"><polygon points="20,120 150,55 235,95 210,195 82,220"/></g>
+          <g class="district-shape" data-district="Landeck"><polygon points="150,210 300,170 365,240 310,350 165,335 90,260"/></g>
+          <g class="district-shape" data-district="Imst"><polygon points="270,115 395,105 475,180 365,240 300,170"/></g>
+          <g class="district-shape" data-district="Innsbruck-Land"><polygon points="395,105 560,110 620,205 475,180"/></g>
+          <g class="district-shape" data-district="Innsbruck-Stadt"><circle cx="520" cy="165" r="28"/></g>
+          <g class="district-shape" data-district="Schwaz"><polygon points="560,110 705,130 735,230 620,205"/></g>
+          <g class="district-shape" data-district="Kufstein"><polygon points="705,130 855,95 955,145 930,245 735,230"/></g>
+          <g class="district-shape" data-district="Kitzbühel"><polygon points="720,245 910,260 940,355 790,390 690,325"/></g>
+          <g class="district-shape" data-district="Lienz"><polygon points="440,280 620,250 690,325 610,405 420,385 360,320"/></g>
+
+          <g class="labels">
+            <text x="120" y="145">Reutte</text>
+            <text x="225" y="285">Landeck</text>
+            <text x="365" y="165">Imst</text>
+            <text x="500" y="135">IBK-Land</text>
+            <text x="500" y="172" class="small-label">IBK</text>
+            <text x="640" y="175">Schwaz</text>
+            <text x="830" y="175">Kufstein</text>
+            <text x="805" y="315">Kitzbühel</text>
+            <text x="540" y="330">Lienz</text>
+          </g>
+        </svg>
+      </div>
+
+      <div id="districtDetails" class="district-details">
+        <h3>Wähle einen Bezirk aus</h3>
+        <p>Danach werden Potenziale, Akzeptanz und gebaute Anlagen angezeigt.</p>
+      </div>
+    </section>
+
+    <section class="card action-panel">
+      <h2>Maßnahmen</h2>
+      <div class="actions">
+        <button data-action="pv">☀️ Dach- & Parkplatz-PV ausbauen</button>
+        <button data-action="hydro">💧 Wasserkraft optimieren / ausbauen</button>
+        <button data-action="wind">🌬 Windkraft-Projekt starten</button>
+        <button data-action="storage">🔋 Speicher & Netze ausbauen</button>
+        <button data-action="heat">🏠 Sanierung & Wärmepumpen</button>
+        <button data-action="mobility">🚄 Öffi, Rad & E-Mobilität</button>
+        <button data-action="industry">🏭 Industrie elektrifizieren</button>
+        <button data-action="dialogue">🤝 Bürgerdialog & Beteiligung</button>
+      </div>
+      <button id="nextYearBtn" class="primary">➡️ Nächstes Jahr</button>
+    </section>
+
+    <section class="card log-panel">
+      <div class="section-title">
+        <h2>Ereignisprotokoll</h2>
+        <button id="clearLogBtn" class="secondary small">Log leeren</button>
+      </div>
+      <div id="log" class="log"></div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden" aria-live="polite">
+    <div class="modal-content">
+      <h2 id="modalTitle"></h2>
+      <p id="modalText"></p>
+      <button id="modalClose" class="primary">Weiter</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
